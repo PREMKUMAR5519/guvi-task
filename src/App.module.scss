@@ -1,0 +1,93 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.header {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+  z-index: $z-dropdown;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-6;
+  height: 52px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.brandMark {
+  font-size: $text-xl;
+  color: $color-accent;
+  line-height: 1;
+}
+
+.appName {
+  font-size: $text-lg;
+  font-weight: $weight-semibold;
+  color: $color-text-primary;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+.main {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// Simple three-dot loading indicator
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  height: 100%;
+}
+
+.loadingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background: $color-text-muted;
+  animation: pulse 1.2s ease-in-out infinite;
+
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

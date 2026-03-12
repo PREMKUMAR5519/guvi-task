@@ -1,0 +1,96 @@
+.container {
+  position: fixed;
+  bottom: $space-6;
+  right: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  z-index: $z-toast;
+  max-width: 380px;
+  width: calc(100vw - $space-12);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  border: 1px solid transparent;
+  pointer-events: all;
+  animation: slideIn 200ms ease;
+  font-size: $text-sm;
+}
+
+.icon {
+  flex-shrink: 0;
+  font-size: $text-base;
+  margin-top: 1px;
+  line-height: 1;
+}
+
+.message {
+  flex: 1;
+  color: inherit;
+  line-height: 1.45;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: $text-xs;
+  line-height: 1;
+  opacity: 0.6;
+  color: inherit;
+  margin-top: 2px;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    border-radius: 2px;
+  }
+}
+
+// Type variants
+.info {
+  background: #f0f3ff;
+  border-color: rgba(74, 99, 231, 0.2);
+  color: #2d3f8a;
+}
+
+.success {
+  background: $color-success-subtle;
+  border-color: rgba(40, 122, 85, 0.2);
+  color: $color-success;
+}
+
+.warning {
+  background: $color-warning-subtle;
+  border-color: rgba(181, 92, 8, 0.2);
+  color: $color-warning;
+}
+
+.error {
+  background: $color-danger-subtle;
+  border-color: rgba(199, 58, 31, 0.2);
+  color: $color-danger;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
